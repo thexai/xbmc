@@ -584,6 +584,12 @@ public:
   static const int VIDEOPLAYER_ALLOWED_HDR_TYPE_DOLBY_VISION = 0;
   static const int VIDEOPLAYER_ALLOWED_HDR_TYPE_HDR10PLUS = 1;
 
+  // values for SETTING_GUIRENDERING_TRANSPARENTVIDEOLAYOUT
+  static constexpr int GUIRENDERING_TRANSPARENT_LAYOUT_SDR = 0;
+  static constexpr int GUIRENDERING_TRANSPARENT_LAYOUT_HDR10 = 1;
+  static constexpr int GUIRENDERING_TRANSPARENT_LAYOUT_HLG = 2;
+  static constexpr int GUIRENDERING_TRANSPARENT_LAYOUT_DOLBY_VISION = 3;
+
   /*!
    \brief Creates a new settings wrapper around a new settings manager.
 

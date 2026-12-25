@@ -3724,11 +3724,23 @@
         </setting>
       </group>
       <group id="3" label="37157">
-        <setting id="guirendering.transparentvideolayout" type="boolean" label="37154" help="37155">
+        <setting id="guirendering.transparentvideolayout" type="list[integer]" label="37154" help="37155">
           <requirement>HAVE_ANDROID</requirement>
           <level>3</level>
-          <default>false</default>
-          <control type="toggle" />
+          <default></default>
+          <constraints>
+            <options>
+              <option label="37158">0</option> <!-- SDR -->
+              <option label="37159">1</option> <!-- HDR10 / HDR10+ -->
+              <option label="37160">2</option> <!-- HLG -->
+              <option label="39200">3</option> <!-- Dolby Vision -->
+            </options>
+            <delimiter>,</delimiter>
+          </constraints>
+          <control type="list" format="string">
+            <multiselect>true</multiselect>
+            <hidevalue>false</hidevalue>
+          </control>
         </setting>
       </group>
       <group id="4" label="14260">

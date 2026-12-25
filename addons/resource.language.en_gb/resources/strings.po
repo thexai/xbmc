@@ -24080,7 +24080,7 @@ msgstr ""
 #. Description of setting #37154 "Transparent video layout"
 #: system/settings/settings.xml
 msgctxt "#37155"
-msgid "Sets the background of the Android video layout to transparent. This works around a firmware bug on Sony TVs. Requires a restart to take effect."
+msgid "Video formats that are played with a transparent instead of a black background. This works around firmware bugs, for example on Sony TVs and some Fire TVs, which show the black bars in grey with some formats. Takes effect with the next video."
 msgstr ""
 
 #: system/settings/settings.xml
@@ -24093,7 +24093,25 @@ msgctxt "#37157"
 msgid "Compatibility"
 msgstr ""
 
-#empty strings from id 37158 to 38010
+#. Option "SDR" of setting #37154 "Transparent video layout"
+#: system/settings/settings.xml
+msgctxt "#37158"
+msgid "SDR"
+msgstr ""
+
+#. Option "HDR10 / HDR10+" of setting #37154 "Transparent video layout"
+#: system/settings/settings.xml
+msgctxt "#37159"
+msgid "HDR10 / HDR10+"
+msgstr ""
+
+#. Option "HLG" of setting #37154 "Transparent video layout"
+#: system/settings/settings.xml
+msgctxt "#37160"
+msgid "HLG"
+msgstr ""
+
+#empty strings from id 37161 to 38010
 
 #. Setting #38011 "Show All Items entry"
 #: system/settings/settings.xml

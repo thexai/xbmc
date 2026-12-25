@@ -8,11 +8,9 @@
 
 #pragma once
 
-#include "settings/lib/ISettingsHandler.h"
-
 #include "platform/posix/PlatformPosix.h"
 
-class CPlatformAndroid : public CPlatformPosix, public ISettingsHandler
+class CPlatformAndroid : public CPlatformPosix
 {
   public:
     /**\brief C'tor */
@@ -22,10 +20,5 @@ class CPlatformAndroid : public CPlatformPosix, public ISettingsHandler
     ~CPlatformAndroid() override = default;
 
     bool InitStageOne() override;
-    bool InitStageThree() override;
-    void DeinitStageThree() override;
     void PlatformSyslog() override;
-
-    // implementation of ISettingsHandler
-    void OnSettingsLoaded() override;
 };

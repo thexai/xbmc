@@ -44,11 +44,13 @@ protected:
 
 private:
   void Reset();
+  void SetLayoutTransparent(bool transparent);
   void ReleaseVideoBuffer(int idx, bool render);
 
   bool m_bConfigured = false;
   CRect m_surfDestRect;
   int m_lastIndex = -1;
+  bool m_isLayoutTransparent{false};
 
   struct BUFFER
   {

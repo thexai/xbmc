@@ -14,6 +14,10 @@
 #include "ServiceBroker.h"
 #include "rendering/RenderSystem.h"
 #include "settings/MediaSettings.h"
+#include "settings/SettingUtils.h"
+#include "settings/Settings.h"
+#include "settings/SettingsComponent.h"
+#include "settings/lib/Setting.h"
 #include "utils/TimeUtils.h"
 #include "utils/log.h"
 #include "windowing/GraphicContext.h"
@@ -23,6 +27,37 @@
 
 #include <chrono>
 #include <thread>
+
+namespace
+{
+constexpr int COLOR_BLACK = static_cast<int>(0xFF000000);
+constexpr int COLOR_TRANSPARENT = 0;
+
+std::shared_ptr<const CSettingList> GetListSetting(const std::string& id)
+{
+  return std::dynamic_pointer_cast<const CSettingList>(
+      CServiceBroker::GetSettingsComponent()->GetSettings()->GetSetting(id));
+}
+
+// Doesn't ask the display, because some devices show Dolby Vision without reporting support for it
+int GetFormat(const VideoPicture& picture)
+{
+  if (picture.hdrType == StreamHdrType::HDR_TYPE_DOLBYVISION &&
+      CSettingUtils::FindIntInList(GetListSetting(CSettings::SETTING_VIDEOPLAYER_ALLOWEDHDRFORMATS),
+                                   CSettings::VIDEOPLAYER_ALLOWED_HDR_TYPE_DOLBY_VISION))
+    return CSettings::GUIRENDERING_TRANSPARENT_LAYOUT_DOLBY_VISION;
+
+  switch (picture.color_transfer)
+  {
+    case AVCOL_TRC_SMPTE2084:
+      return CSettings::GUIRENDERING_TRANSPARENT_LAYOUT_HDR10;
+    case AVCOL_TRC_ARIB_STD_B67:
+      return CSettings::GUIRENDERING_TRANSPARENT_LAYOUT_HLG;
+    default:
+      return CSettings::GUIRENDERING_TRANSPARENT_LAYOUT_SDR;
+  }
+}
+} // namespace
 
 CRendererMediaCodecSurface::CRendererMediaCodecSurface()
 {
@@ -75,6 +110,9 @@ bool CRendererMediaCodecSurface::Configure(const VideoPicture &picture, float fp
     if (CServiceBroker::GetWinSystem()->GetDisplayHDRCapabilities().SupportsDolbyVision())
       CServiceBroker::GetWinSystem()->GetGfxContext().SetTransferPQ(true);
   }
+
+  SetLayoutTransparent(CSettingUtils::FindIntInList(
+      GetListSetting(CSettings::SETTING_GUIRENDERING_TRANSPARENTVIDEOLAYOUT), GetFormat(picture)));
 
   return true;
 }
@@ -138,6 +176,17 @@ void CRendererMediaCodecSurface::Reset()
   m_lastIndex = -1;
 
   CServiceBroker::GetWinSystem()->GetGfxContext().SetTransferPQ(false);
+  SetLayoutTransparent(false);
+}
+
+void CRendererMediaCodecSurface::SetLayoutTransparent(bool transparent)
+{
+  if (transparent == m_isLayoutTransparent)
+    return;
+
+  CLog::Log(LOGDEBUG, "CRendererMediaCodecSurface: transparent video layout: {}", transparent);
+  CXBMCApp::Get().SetVideoLayoutBackgroundColor(transparent ? COLOR_TRANSPARENT : COLOR_BLACK);
+  m_isLayoutTransparent = transparent;
 }
 
 void CRendererMediaCodecSurface::RenderUpdate(int index, int index2, bool clear, unsigned int flags, unsigned int alpha)
